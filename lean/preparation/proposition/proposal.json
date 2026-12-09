@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each field $\\mathbb{F}\\in\\{\\mathbb{R},\\mathbb{C}\\}$ and each pair of integers $N\\ge D>1$",
+      "id": "range",
+      "lean_fragment": "∀ (D N : ℕ), 1 < D → D ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a positive integer $R_{\\mathbb{F}}(D,N)$ such that a stratified unit norm tight frame $\\operatorname{SUNTF}_{\\mathbb{F}}(D,N,R)$ exists for every integer $R\\ge R_{\\mathbb{F}}(D,N)$?",
+      "id": "eventual-existence",
+      "lean_fragment": "    (∃ R₀ : ℕ, 0 < R₀ ∧ ∀ R : ℕ, R₀ ≤ R →\n      ∃ φ : Fin R → Fin N → EuclideanSpace ℝ (Fin D),\n        BrinkleyFickusJasperMixon43.IsSUNTF φ) ∧\n    (∃ R₀ : ℕ, 0 < R₀ ∧ ∀ R : ℕ, R₀ ≤ R →\n      ∃ φ : Fin R → Fin N → EuclideanSpace ℂ (Fin D),\n        BrinkleyFickusJasperMixon43.IsSUNTF φ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $\\operatorname{SUNTF}_{\\mathbb{F}}(D,N,R)$ has $R$ layers and the same $N$ vector labels in each layer. The vectors $\\varphi_{r,i}$ in layer $r$ lie in a $D$-dimensional Euclidean space $E_r$ over $\\mathbb{F}$.",
+      "id": "layer-and-label-indices",
+      "lean_fragment": "    (φ : Fin R → Fin N → EuclideanSpace 𝕜 (Fin D)) : Prop :=\n  0 < N ∧ 0 < R ∧ 0 < D ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each has norm one, and each layer admits a real $c_r>0$",
+      "id": "unit-norm",
+      "lean_fragment": "    (∀ r, (∀ i, ‖φ r i‖ = 1) ∧\n      ∃ c : ℝ, 0 < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and each layer admits a real $c_r>0$ such that\n$$\n\\sum_{i=1}^{N}|\\langle\\varphi_{r,i},x\\rangle|^2=c_r\\lVert x\\rVert^2\\qquad (x\\in E_r).\n$$",
+      "id": "layer-tightness",
+      "lean_fragment": "      ∃ c : ℝ, 0 < c ∧ ∀ x : EuclideanSpace 𝕜 (Fin D),\n        (∑ i, ‖⟪φ r i, x⟫_𝕜‖ ^ 2) = c * ‖x‖ ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a single real $\\Lambda\\ge 0$ for the whole stack such that\n$$\n\\frac{1}{R}\\sum_{r=1}^{R}|\\langle\\varphi_{r,i},\\varphi_{r,j}\\rangle|^2=\\Lambda\\qquad (i\\ne j).\n$$",
+      "id": "stratification",
+      "lean_fragment": "    ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ i j : Fin N, i ≠ j →\n      (1 / (R : ℝ)) * (∑ r, ‖⟪φ r i, φ r j⟫_𝕜‖ ^ 2) = Λ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-07e20467c2442d02be52deb368c11047a190a46e",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the affirmative assertion throughout the source parameter range. It allows a positive threshold for each field and pair and requires witnesses at every layer count from that threshold onward.",
+      "credit": "William J. Brinkley, Matthew Fickus, John Jasper and Dustin G. Mixon pose Problem 4.3 and prove the partial cases in Corollary 4.11 and Example 4.4. The pinned TrureTuring Problem43.result proves full eventual existence.",
+      "motivation": "Problem 4.3 asks whether exact equality of the layer averages for all distinct label pairs can be achieved for every sufficiently large layer count over either field.",
+      "statement": "For each field $\\mathbb{F}\\in\\{\\mathbb{R},\\mathbb{C}\\}$ and each pair of integers $N\\ge D>1$, is there a positive integer $R_{\\mathbb{F}}(D,N)$ such that a stratified unit norm tight frame $\\operatorname{SUNTF}_{\\mathbb{F}}(D,N,R)$ exists for every integer $R\\ge R_{\\mathbb{F}}(D,N)$?",
+      "title": "Brinkley–Fickus–Jasper–Mixon Problem 4.3 on eventual existence of stratified unit norm tight frames"
+    },
+    "zh": {
+      "contribution": "冻结目标采用原问的完整肯定命题，每个域和每对参数可以选取自己的正阈值，并要求从阈值起的每个层数都有相应的框架。",
+      "credit": "William J. Brinkley、Matthew Fickus、John Jasper 和 Dustin G. Mixon 提出问题 4.3，并证明推论 4.11 和例 4.4 中的部分情形。TrureTuring 固定版本的 Problem43.result 证明完整的最终存在性。",
+      "motivation": "问题 4.3 询问在实数域或复数域上，对每对合格维数与标签数，能否在每个充分大的层数使不同标签对的层间平均平方内积模完全相等。",
+      "statement": "对每个域 $\\mathbb{F}\\in\\{\\mathbb{R},\\mathbb{C}\\}$ 和每对整数 $N\\ge D>1$，是否存在正整数 $R_{\\mathbb{F}}(D,N)$，使得对每个整数 $R\\ge R_{\\mathbb{F}}(D,N)$，都存在一个分层单位范数紧框架 $\\operatorname{SUNTF}_{\\mathbb{F}}(D,N,R)$？",
+      "title": "Brinkley–Fickus–Jasper–Mixon 问题 4.3：分层单位范数紧框架的最终存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094456-F16D-BrinkleyFickusJasperMixon43EventualSUNTF",
+  "review_scope": {
+    "boundary_cases": "N = D and N = D + 1 are included and can use threshold one by repeating a basis or simplex. The range of layer counts includes the threshold.",
+    "correspondence": {
+      "conclusion": "Each field and admissible pair has a positive threshold, and every integer layer count from that threshold onward admits the specified SUNTF.",
+      "correspondence": "Explicit field clauses and natural numbers preserve the source domain. Reindexing and isometries preserve the sums and inner products. Polarization identifies the test-vector tightness condition with the frame operator equation.",
+      "definitions": "Finite types reindex the layer and label sets. Orthonormal coordinates preserve inner products in each layer. The predicate imposes unit norms, positive tightness and a common pair average.",
+      "hypotheses": "The fields are real and complex, and N ≥ D > 1. Each layer count is an integer at least the corresponding positive threshold.",
+      "reviewer": "site-review-MGZd_MIfQRY8HtleAop8-kI9_wcluaJ2pK1nEIrc6zE",
+      "scope": "The target fixes the complete affirmative Problem 4.3. Example 4.4 proves threshold four for the real pair (2,5) and separately asks about layer count three.",
+      "source_statement": "Incoherent filter banks, arXiv:2610.05302v1, §4, Problem 4.3, printed and PDF p. 24. Definition 3.2 is on p. 9, and tight frames are defined in §2 on p. 4."
+    },
+    "dependencies": "Mathlib supplies the Euclidean spaces and finite sums. The proof candidate separately imports the fixed upstream theorem and unfolds Definition32 and the frozen IsSUNTF.",
+    "domains": "The positive integer parameters are represented by naturals, with witnesses in real or complex finite Euclidean coordinate spaces.",
+    "nonvacuity": "D = N = 2 supplies a valid input pair. For either positive threshold, its own layer count is covered, and there are distinct vector labels to test.",
+    "preparer": "site-publication-07e20467c2442d02be52deb368c11047a190a46e",
+    "reviewer": "site-review-MGZd_MIfQRY8HtleAop8-kI9_wcluaJ2pK1nEIrc6zE",
+    "source_sha256": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348",
+    "target_digest": "9cc99679a186f5528af43a0c2052e9d134446ad5a4d4688e3e2e1b7dd3c12134"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William J. Brinkley",
+      "Matthew Fickus",
+      "John Jasper",
+      "Dustin G. Mixon"
+    ],
+    "locator": "Section 4, Problem 4.3, printed p. 24. Definition 3.2, p. 9, gives the stratified frame conditions. Section 2, p. 4, gives the tight frame condition. Theorem 4.1(a), pp. 21–22, identifies the common mean.",
+    "path": "README.md",
+    "prior_credit": "Brinkley, Fickus, Jasper, and Mixon posed the question and proved Corollary 4.11 for complex prime-power N and, over the reals, prime-power N with D or N odd. TrureTuring subsequently proved eventual existence in both fields throughout the stated range in D5.S3.QuantumBounds.Designs.StratifiedTightFrames.Problem43.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "07e20467c2442d02be52deb368c11047a190a46e",
+    "sha256": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348"
+  },
+  "source_digest": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348",
+  "sources": {
+    "README.md": {
+      "sha256": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped BigOperators InnerProductSpace\n\n/-- Definition 3.2 of *Incoherent filter banks* in Euclidean coordinates. -/\ndef BrinkleyFickusJasperMixon43.IsSUNTF {𝕜 : Type*} [RCLike 𝕜] {D N R : ℕ}\n    (φ : Fin R → Fin N → EuclideanSpace 𝕜 (Fin D)) : Prop :=\n  0 < N ∧ 0 < R ∧ 0 < D ∧\n    (∀ r, (∀ i, ‖φ r i‖ = 1) ∧\n      ∃ c : ℝ, 0 < c ∧ ∀ x : EuclideanSpace 𝕜 (Fin D),\n        (∑ i, ‖⟪φ r i, x⟫_𝕜‖ ^ 2) = c * ‖x‖ ^ 2) ∧\n    ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ i j : Fin N, i ≠ j →\n      (1 / (R : ℝ)) * (∑ r, ‖⟪φ r i, φ r j⟫_𝕜‖ ^ 2) = Λ\n\n/-- Problem 4.3 of arXiv:2610.05302v1, with a threshold for each field. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (D N : ℕ), 1 < D → D ≤ N →\n    (∃ R₀ : ℕ, 0 < R₀ ∧ ∀ R : ℕ, R₀ ≤ R →\n      ∃ φ : Fin R → Fin N → EuclideanSpace ℝ (Fin D),\n        BrinkleyFickusJasperMixon43.IsSUNTF φ) ∧\n    (∃ R₀ : ℕ, 0 < R₀ ∧ ∀ R : ℕ, R₀ ≤ R →\n      ∃ φ : Fin R → Fin N → EuclideanSpace ℂ (Fin D),\n        BrinkleyFickusJasperMixon43.IsSUNTF φ)\n",
+    "state": "preparing",
+    "target_digest": "9cc99679a186f5528af43a0c2052e9d134446ad5a4d4688e3e2e1b7dd3c12134"
+  },
+  "target_id": "proposition"
+}

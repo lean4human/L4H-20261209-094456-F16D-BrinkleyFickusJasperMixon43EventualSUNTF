@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The boundary N = D is permitted and dimension one is outside the source question.",
+      "clause": "range",
+      "conclusion": "Every admissible pair must satisfy both field assertions over the full parameter range.",
+      "definitions": "D is the dimension of each layer and N is the number of shared vector labels. The admissible integers are all positive, so natural numbers preserve the domain.",
+      "dependencies": "Natural order encodes the bounds, and the real and complex Euclidean types implement the field cases.",
+      "hypotheses": "The strict lower bound on D and weak comparison D ≤ N match the source. Both fields use the same domain for the pair.",
+      "nonvacuity": "The pair (2,2) is eligible. Repeating an orthonormal basis in either field gives a witness at every positive layer count.",
+      "quantifiers": "The outer universal binders cover each D and N. The conjunction represents the universal field choice over its two values.",
+      "scope_and_credit": "The authors pose this range on printed p. 24. The prime-power hypothesis belongs to Corollary 4.11 on p. 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint R = R₀ is included, and R₀ = 1 is permitted. The source asks for existence of a threshold and leaves its value unspecified.",
+      "clause": "eventual-existence",
+      "conclusion": "The affirmative assertion supplies a SUNTF at every integer layer count from the chosen threshold onward in each field.",
+      "definitions": "Both the threshold and layer count are natural numbers, covering all the permitted positive integers.",
+      "dependencies": "The frozen predicate supplies the witness conditions. The separate TrureTuring result gives a shared threshold that can be used in both clauses.",
+      "hypotheses": "The threshold must be positive. The only condition on the layer count is that it be at least that threshold.",
+      "nonvacuity": "R = R₀ satisfies the premise in each field and every larger natural number also satisfies it.",
+      "quantifiers": "For each D and N, each field chooses a threshold before the universal R. The family witness can depend on R and on the field.",
+      "scope_and_credit": "Problem 4.3 on p. 24 poses eventual existence. Example 4.4 on p. 25 separately asks about three layers at one real pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 1 models one layer. The function can repeat vectors at distinct labels or repeat entire layers, as allowed by the indexed families in Definition 3.2.",
+      "clause": "layer-and-label-indices",
+      "conclusion": "The function specifies exactly R layers with N labeled vectors of dimension D in each. The isometries preserve all norms and inner products used in the predicate.",
+      "definitions": "Bijections identify the source index sets with Fin R and Fin N. Choosing an orthonormal basis in each layer yields a linear isometry to its Euclidean coordinate model.",
+      "dependencies": "Mathlib's PiL2 import supplies the finite Euclidean coordinate spaces. Reindexing by bijections preserves the sums.",
+      "hypotheses": "The predicate records positive D, N and R. Each positivity condition follows from the domain or positive-threshold premises in the target.",
+      "nonvacuity": "At D = N = 2 and R = 1, one orthonormal basis gives a family with the required indices and dimension.",
+      "quantifiers": "For each field and eligible D, N and R, the witness supplies a vector for every layer and label, with the same label type in every layer.",
+      "scope_and_credit": "Definition 3.2 on p. 9 gives the two index sets, positive sizes, and common dimension of all the layer spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality is enforced even for a single layer, and it holds at each label when the family has repetitions.",
+      "clause": "unit-norm",
+      "conclusion": "Each individual vector has norm exactly one, as required for every unit norm tight frame in a SUNTF.",
+      "definitions": "The norm is the real-valued Euclidean norm over the chosen real or complex field.",
+      "dependencies": "Mathlib supplies the Euclidean norm, and moving to orthonormal coordinates preserves each norm.",
+      "hypotheses": "The family has positive layer and label counts, and every vector in its domain is subject to the same norm constraint.",
+      "nonvacuity": "An orthonormal basis in the square case satisfies all unit norm equalities in both fields.",
+      "quantifiers": "The equality is required for every label i in every layer r, alongside the tightness condition for that layer.",
+      "scope_and_credit": "Section 2 on p. 4 defines unit norm and Definition 3.2 on p. 9 applies it to the layer vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity covers the zero vector and all nonzero vectors. For an orthonormal basis at N = D, Parseval gives c = 1.",
+      "clause": "layer-tightness",
+      "conclusion": "The identity expresses the source tight-frame condition. A vector orthogonal to all frame vectors has zero norm by positivity of c, which also enforces spanning.",
+      "definitions": "For synthesis map Φ the sum is ‖Φ* x‖². Polarization over either field identifies the self-adjoint operator ΦΦ* from its quadratic form, giving equivalence with ΦΦ* = cI.",
+      "dependencies": "The Mathlib inner product and finite sum implement the analysis coefficient formula. The equivalence uses the synthesis adjoint and polarization.",
+      "hypotheses": "The frame constant is strictly positive in both fields, and the sum includes the entire layer for every x.",
+      "nonvacuity": "A layer has positive dimension and thus nonzero test vectors. In the square orthonormal example the same c = 1 works for every test vector.",
+      "quantifiers": "The real c is chosen within each layer and before all test vectors x, so it is constant across tests in its layer.",
+      "scope_and_credit": "The frame operator identity is in §2, p. 4. Definition 3.2 on p. 9 requires each layer to be a UNTF.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated orthonormal bases give Λ = 0 when N = D. For R = 1 the condition reduces to equiangularity.",
+      "clause": "stratification",
+      "conclusion": "The equality makes all distinct-pair averages identical. Under the other SUNTF conditions Theorem 4.1(a) determines their value as (N − D)/(D(N − 1)).",
+      "definitions": "The expression averages the square of the absolute inner product over R. The real or complex scalar norm gives exactly that absolute value.",
+      "dependencies": "The target uses real division and a finite sum. The Welch value follows from the frozen conditions and the upstream theorem also states it explicitly.",
+      "hypotheses": "The pair premise i ≠ j excludes diagonal pairs. Positivity of R gives the intended reciprocal, and Λ may be zero.",
+      "nonvacuity": "Since N ≥ D > 1, there are distinct labels to test. For instance, Fin 2 has a genuine off-diagonal pair.",
+      "quantifiers": "One Λ is chosen for the entire witness before choosing label pairs. The sum includes every layer for each distinct pair.",
+      "scope_and_credit": "Definition 3.2 on p. 9 defines this average, and Theorem 4.1(a) on pp. 21–22 gives the common value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a897e34fa1bd58dacecc32f6f29f97b38261d1df8011745112e0de9f051bd4c",
+  "repository": "lean4human/L4H-20261209-094456-F16D-BrinkleyFickusJasperMixon43EventualSUNTF",
+  "reviewer_operation": "site-review-MGZd_MIfQRY8HtleAop8-kI9_wcluaJ2pK1nEIrc6zE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 PDF poses Problem 4.3 on p. 24 for either field and every pair N ≥ D > 1, with a positive threshold chosen before all layer counts at or above it. The universal pair binders and the two field clauses match the domain and quantifier order. By Definition 3.2 on p. 9, the layers share their label set and dimension. Reindexing by finite bijections and choosing separate orthonormal coordinates in each layer preserve the sums and inner products, and coordinate families furnish layer spaces of the required dimension. The test-vector energy sum is the quadratic form of the frame operator ΦΦ*. Its equality with the form of cI for every vector is equivalent to equality of the operators by polarization. This identity and the unit norms give the layerwise UNTF requirement. A single nonnegative Λ is chosen before the distinct label pairs and equals the layer average of squared absolute inner products. Theorem 4.1(a) determines the value automatically. The frozen target fixes the full affirmative assertion including N = D. The authors' Example 4.4 and Corollary 4.11 give partial results, and the eventual statement does not resolve existence at three layers for the real pair (2,5). The later TrureTuring theorem produces a single positive threshold for both fields across the full range, which supplies each required existence witness.",
+  "source_digest": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348",
+  "target_id": "proposition"
+}

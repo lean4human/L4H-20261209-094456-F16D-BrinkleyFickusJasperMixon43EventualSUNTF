@@ -24,6 +24,30 @@
           "value": "只有一层时，分层单位范数紧框架就是等角紧框架。本题问的是，对所有允许的维数和向量数，层数足够大时能否使任意一对不同标签的平均平方相关量都恰好相等。"
         }
       },
+      "review": {
+        "boundary_cases": "N = D and N = D + 1 are included and can use threshold one by repeating a basis or simplex. The range of layer counts includes the threshold.",
+        "correspondence": {
+          "conclusion": "Each field and admissible pair has a positive threshold, and every integer layer count from that threshold onward admits the specified SUNTF.",
+          "correspondence": "Explicit field clauses and natural numbers preserve the source domain. Reindexing and isometries preserve the sums and inner products. Polarization identifies the test-vector tightness condition with the frame operator equation.",
+          "definitions": "Finite types reindex the layer and label sets. Orthonormal coordinates preserve inner products in each layer. The predicate imposes unit norms, positive tightness and a common pair average.",
+          "hypotheses": "The fields are real and complex, and N ≥ D > 1. Each layer count is an integer at least the corresponding positive threshold.",
+          "reviewer": "site-review-MGZd_MIfQRY8HtleAop8-kI9_wcluaJ2pK1nEIrc6zE",
+          "scope": "The target fixes the complete affirmative Problem 4.3. Example 4.4 proves threshold four for the real pair (2,5) and separately asks about layer count three.",
+          "source_statement": "Incoherent filter banks, arXiv:2610.05302v1, §4, Problem 4.3, printed and PDF p. 24. Definition 3.2 is on p. 9, and tight frames are defined in §2 on p. 4."
+        },
+        "dependencies": "Mathlib supplies the Euclidean spaces and finite sums. The proof candidate separately imports the fixed upstream theorem and unfolds Definition32 and the frozen IsSUNTF.",
+        "domains": "The positive integer parameters are represented by naturals, with witnesses in real or complex finite Euclidean coordinate spaces.",
+        "evidence": {
+          "audit_sha256": "28bfd94fca975561a5b5f03852da9b7b6be1fd9802be4c3bc7a6ecb5545eef77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a897e34fa1bd58dacecc32f6f29f97b38261d1df8011745112e0de9f051bd4c"
+        },
+        "nonvacuity": "D = N = 2 supplies a valid input pair. For either positive threshold, its own layer count is covered, and there are distinct vector labels to test.",
+        "preparer": "site-publication-07e20467c2442d02be52deb368c11047a190a46e",
+        "reviewer": "site-review-MGZd_MIfQRY8HtleAop8-kI9_wcluaJ2pK1nEIrc6zE",
+        "source_sha256": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348",
+        "target_digest": "9cc99679a186f5528af43a0c2052e9d134446ad5a4d4688e3e2e1b7dd3c12134"
+      },
       "source": {
         "authors": [
           "William J. Brinkley",
@@ -37,7 +61,7 @@
         "revision": "07e20467c2442d02be52deb368c11047a190a46e",
         "sha256": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9cc99679a186f5528af43a0c2052e9d134446ad5a4d4688e3e2e1b7dd3c12134"
     }
   }
