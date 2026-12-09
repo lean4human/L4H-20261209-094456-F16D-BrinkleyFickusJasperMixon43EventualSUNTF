@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094456-F16D-BrinkleyFickusJasperMixon43EventualSUNTF",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each field $\\mathbb{F}\\in\\{\\mathbb{R},\\mathbb{C}\\}$ and each pair of integers $N\\ge D>1$, is there a positive integer $R_{\\mathbb{F}}(D,N)$ such that a stratified unit norm tight frame $\\operatorname{SUNTF}_{\\mathbb{F}}(D,N,R)$ exists for every integer $R\\ge R_{\\mathbb{F}}(D,N)$?",
+          "title": "Brinkley–Fickus–Jasper–Mixon Problem 4.3 on eventual existence of stratified unit norm tight frames",
+          "value": "At one layer, a stratified frame is an equiangular tight frame. The question asks whether allowing enough layers gives an exactly constant mean squared correlation for every pair of labels, for every admissible dimension and label count."
+        },
+        "zh": {
+          "statement": "对每个域 $\\mathbb{F}\\in\\{\\mathbb{R},\\mathbb{C}\\}$ 和每对整数 $N\\ge D>1$，是否存在正整数 $R_{\\mathbb{F}}(D,N)$，使得对每个整数 $R\\ge R_{\\mathbb{F}}(D,N)$，都存在一个分层单位范数紧框架 $\\operatorname{SUNTF}_{\\mathbb{F}}(D,N,R)$？",
+          "title": "Brinkley–Fickus–Jasper–Mixon 问题 4.3：分层单位范数紧框架的最终存在性",
+          "value": "只有一层时，分层单位范数紧框架就是等角紧框架。本题问的是，对所有允许的维数和向量数，层数足够大时能否使任意一对不同标签的平均平方相关量都恰好相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William J. Brinkley",
+          "Matthew Fickus",
+          "John Jasper",
+          "Dustin G. Mixon"
+        ],
+        "locator": "Section 4, Problem 4.3, printed p. 24. Definition 3.2, p. 9, gives the stratified frame conditions. Section 2, p. 4, gives the tight frame condition. Theorem 4.1(a), pp. 21–22, identifies the common mean.",
+        "path": "README.md",
+        "prior_credit": "Brinkley, Fickus, Jasper, and Mixon posed the question and proved Corollary 4.11 for complex prime-power N and, over the reals, prime-power N with D or N odd. TrureTuring subsequently proved eventual existence in both fields throughout the stated range in D5.S3.QuantumBounds.Designs.StratifiedTightFrames.Problem43.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "07e20467c2442d02be52deb368c11047a190a46e",
+        "sha256": "4f62d26da1122182519f491a82821b907657deb5ea24e963b16e1f1299f2c348"
+      },
+      "state": "preparing",
+      "target_digest": "9cc99679a186f5528af43a0c2052e9d134446ad5a4d4688e3e2e1b7dd3c12134"
+    }
+  }
 }
